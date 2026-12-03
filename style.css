@@ -318,3 +318,6 @@ body:not([data-view="home"]) #top{display:none}
 .fl a{display:block;padding:8px 0;color:#bdbdbd;font-size:15px;transition:color .2s,transform .2s}
 .fl a:hover{color:#fff;transform:translateX(3px)}
 @media(max-width:700px){.ftop{flex-direction:column;gap:24px}.fl{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:2px 20px;width:100%}.fl a{padding:11px 0;border-bottom:1px solid var(--line)}.fl a:hover{transform:none}}
+
+/* command text: normal single spaces */
+.c code{display:block}
