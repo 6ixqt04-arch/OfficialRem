@@ -1,4 +1,4 @@
-const CFG={invite:"https://discord.com/oauth2/authorize?client_id=1479316059910574171",support:"https://discord.gg/xJEDj2vWPK",avatar:"https://file.garden/at4pRZh_cpzoYuI0/7884bac2a564ea4dd178292d6d5a30c4.jpg",prefix:"&",docs:"",banner:"https://file.garden/at4pRZh_cpzoYuI0/15e102611927a1e2e7778c5fb42d46e7.gif"};
+const CFG={invite:"https://discord.com/oauth2/authorize?client_id=1479316059910574171",support:"https://discord.gg/xJEDj2vWPK",avatar:"https://file.garden/at4pRZh_cpzoYuI0/file_000000003bfc820bb3db0c57d782d1d5.png",prefix:"!",docs:"",banner:"https://file.garden/at4pRZh_cpzoYuI0/file_000000003bfc820bb3db0c57d782d1d5.png"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$("[data-invite]").forEach(e=>e.href=CFG.invite);$$("[data-support]").forEach(e=>e.href=CFG.support);
 $$("[data-av]").forEach(e=>{e.style.backgroundImage="url("+CFG.avatar+")";e.style.backgroundSize="cover";e.style.backgroundPosition="center"});
@@ -392,13 +392,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 
 /* docs */
 const DOCS=[
-["Start here","Set Rem up in three steps.","Invite Rem, move her role near the top of your role list, then arm every module with one command.",["<b>Invite</b> Rem and approve the permissions.","<b>Move her role up</b> so she can act on everyone below.","<b>Run setup</b> to arm every module and create a private log channel."],"&antinuke setup\n&antinuke modules\n&antinuke log #mod-logs","Rem acts on the executor of every audit log entry, so her role must sit above the people she may need to punish."],
+["Start here","Set Rem up in three steps.","Invite Rem, move her role near the top of your role list, then arm every module with one command.",["<b>Invite</b> Rem and approve the permissions.","<b>Move her role up</b> so she can act on everyone below.","<b>Run setup</b> to arm every module and create a private log channel."],"!antinuke setup\n!antinuke modules\n!antinuke log #mod-logs","Rem acts on the executor of every audit log entry, so her role must sit above the people she may need to punish."],
 ["Antinuke","Real time protection for your server.","Rem reads the audit log as it happens. When someone crosses a limit she punishes the executor and puts back what they broke.",["<b>Bans, kicks and prune</b> are tied to whoever did them.","<b>Channels, roles and webhooks</b> are restored when deleted.","<b>Bot adds, @everyone pings, guild and integration edits</b> each have a module.","<b>Member updates</b> catch dangerous role grants."],"/antinuke\n/an enable\n/an modules\n/an logs","Each module can be switched on or off, and exempt users go in the whitelist."],
 ["Whitelist & owners","Trust a short list, not every admin.","Administrator alone does not exempt anyone. Only the owner, extra owners and whitelisted users skip a module.",["<b>Whitelist</b> exempts users or roles per module.","<b>Extra owners</b> get full trust without owning the server.","<b>Unwhitelist</b> removes an entry instantly."],"/whitelist\n/whitelisted\n/extraowner add @user\n/unwhitelist @user","Keep the extra owner list tiny. Anyone on it can change antinuke settings."],
 ["Backups","Restore the whole server when things go really wrong.","Backups store roles, channels, permissions and settings so a destroyed server can be rebuilt.",["<b>Create</b> and <b>verify</b> a backup, then <b>preview</b> it.","<b>Export</b> to JSON or <b>import</b> one back.","<b>Transfer</b> a backup to another user.","<b>Load</b> to restore by ID."],"/backup create\n/backup verify id:1042\n/backup load id:1042","Loading a backup rewrites the server. Preview it first."],
-["Automod","Rules that punish repeat offenders.","Spam, links, invites, caps, mass mentions and emoji spam are filtered. Strikes climb from delete to timeout, kick and ban.",["<b>Punishment</b> sets what happens on a strike.","<b>Ignore</b> exempts roles and channels.","<b>Blacklist word</b> bans specific words, with a bypass list."],"/automod enable\n/automod punishment\n/automod ignore role @Staff\n&blacklistword add word","Run /automod config any time to see exactly what is active."],
+["Automod","Rules that punish repeat offenders.","Spam, links, invites, caps, mass mentions and emoji spam are filtered. Strikes climb from delete to timeout, kick and ban.",["<b>Punishment</b> sets what happens on a strike.","<b>Ignore</b> exempts roles and channels.","<b>Blacklist word</b> bans specific words, with a bypass list."],"/automod enable\n/automod punishment\n/automod ignore role @Staff\n!blacklistword add word","Run /automod config any time to see exactly what is active."],
 ["Honeypot","A trap for spam bots and hijacked accounts.","Rem makes a channel nobody should post in. Anyone who does is kicked, banned or quarantined.",["<b>Setup</b> creates the trap and turns it on.","<b>Action</b> picks kick, ban or quarantine.","<b>Quarantine</b> hides every channel from a member until released."],"/honeypot setup\n/honeypot action\n/quarantine release @user","Whitelist your staff so a stray message does not trip it."],
-["Community tools","Everything around your members.","Tickets with transcripts, giveaways, leveling with rewards, counting, invite tracking, welcome messages and join to create voice.",["<b>Tickets:</b> panels, categories, claim, transcript.","<b>Leveling:</b> XP, role rewards, multipliers.","<b>Server:</b> welcome, autorole, autoresponder, sticky, vanity roles."],"/ticket setup\n/level rewards add\n&welcome setup\n/j2c setup","Browse every command, searchable, in the Commands section below."]];
+["Community tools","Everything around your members.","Tickets with transcripts, giveaways, leveling with rewards, counting, invite tracking, welcome messages and join to create voice.",["<b>Tickets:</b> panels, categories, claim, transcript.","<b>Leveling:</b> XP, role rewards, multipliers.","<b>Server:</b> welcome, autorole, autoresponder, sticky, vanity roles."],"/ticket setup\n/level rewards add\n!welcome setup\n/j2c setup","Browse every command, searchable, in the Commands section below."]];
 (()=>{const dn=$("#dn"),da=$("#da"),slug=t=>t.toLowerCase().replace(/[^a-z]+/g,"-");let cur=0;
 dn.innerHTML=DOCS.map((d,i)=>"<a href='#/docs/"+slug(d[0])+"' data-i='"+i+"'>"+d[0]+"</a>").join("");
 function show(i){cur=i;const d=DOCS[i],n=DOCS[i+1],p=DOCS[i-1];$$("#dn a").forEach((a,k)=>{a.classList.toggle("on",k==i);if(k==i&&innerWidth<=800)dn.scrollTo({left:a.offsetLeft-(dn.clientWidth-a.offsetWidth)/2,behavior:"smooth"})});
@@ -423,7 +423,7 @@ up.onclick=()=>scrollTo({top:0,behavior:rm?"auto":"smooth"});
 $$("[data-go]").forEach(el=>el.onclick=()=>{$("#q").value="";const t=$$("#ctabs .tab").find(x=>x.dataset.c===el.dataset.go);if(t)t.click();if(location.hash==="#/commands")scrollTo({top:0});else location.hash="#/commands"});
 
 /* logo pixel assembly: only draws the image, so no CORS access is needed */
-const LOGO="https://file.garden/at4pRZh_cpzoYuI0/file_00000000379c8209b42d648e9869d443.png";
+const LOGO="https://file.garden/at4pRZh_cpzoYuI0/file_000000003bfc820bb3db0c57d782d1d5.png";
 function tiles(cv,img,fill){
   const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;
   const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);
@@ -459,7 +459,7 @@ function heroPixels(){
 
 /* ===== routes, subdomain views and page-turn transition ===== */
 (()=>{
-const TITLES={home:"Rem AIO Bot · Discord Anti-Nuke, Anti-Raid and Moderation Bot",docs:"Docs · Rem",commands:"Commands · Rem",terms:"Terms of Service · Rem",privacy:"Privacy Policy · Rem"};
+const TITLES={home:"Rem All in One Bot",docs:"Docs · Rem",commands:"Commands · Rem",terms:"Terms of Service · Rem",privacy:"Privacy Policy · Rem"};
 const NAMES={home:"Rem",docs:"Docs",commands:"Commands",terms:"Terms",privacy:"Privacy"};
 const ALIAS={features:"home",setup:"home",invite:"home",top:"home","":"home",home:"home",docs:"docs",commands:"commands",terms:"terms",tos:"terms",privacy:"privacy"};
 const HOMESEC={features:1,setup:1,invite:1};
