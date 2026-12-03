@@ -1,4 +1,4 @@
-const CFG={invite:"https://discord.com/oauth2/authorize?client_id=1479316059910574171",support:"https://discord.gg/xJEDj2vWPK",avatar:"https://file.garden/at4pRZh_cpzoYuI0/file_000000003bfc820bb3db0c57d782d1d5.png",prefix:"!",docs:"",banner:"https://file.garden/at4pRZh_cpzoYuI0/file_000000003bfc820bb3db0c57d782d1d5.png"};
+const CFG={invite:"https://discord.com/oauth2/authorize?client_id=1479316059910574171",support:"https://discord.gg/xJEDj2vWPK",avatar:"file_000000003bfc820bb3db0c57d782d1d5.png",prefix:"!",docs:"",banner:"file_00000000379c8209b42d648e9869d443.png"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$("[data-invite]").forEach(e=>e.href=CFG.invite);$$("[data-support]").forEach(e=>e.href=CFG.support);
 $$("[data-av]").forEach(e=>{e.style.backgroundImage="url("+CFG.avatar+")";e.style.backgroundSize="cover";e.style.backgroundPosition="center"});
@@ -423,7 +423,7 @@ up.onclick=()=>scrollTo({top:0,behavior:rm?"auto":"smooth"});
 $$("[data-go]").forEach(el=>el.onclick=()=>{$("#q").value="";const t=$$("#ctabs .tab").find(x=>x.dataset.c===el.dataset.go);if(t)t.click();if(location.hash==="#/commands")scrollTo({top:0});else location.hash="#/commands"});
 
 /* logo pixel assembly: only draws the image, so no CORS access is needed */
-const LOGO="https://file.garden/at4pRZh_cpzoYuI0/file_000000003bfc820bb3db0c57d782d1d5.png";
+const LOGO="file_00000000379c8209b42d648e9869d443.png";
 function tiles(cv,img,fill){
   const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;
   const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);
